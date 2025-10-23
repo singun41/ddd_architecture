@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: ddd_architecture
+
+  profiles:
+    include:
+    - ${ENV}
+
+  main:
+    web-application-type: servlet
+
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    generate-ddl: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: com.hcshin.ddd_architecture.global.others.CustomMariaDBDialect
+
+
+server:
+  port: 8080
+  shutdown: graceful
+  servlet:
+    context-path: /
+
+
+keycloak:
+  server-url: 키클락 server url
+  admin-username: 어드민 아이디
+  admin-password: 어드민 패스워드
+  admin-cli-secret: 어드민 클라이언트 시크릿
+  realm: Realm 이름
+  client: client 이름
+  client-secret: client secret
